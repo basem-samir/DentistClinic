@@ -1,4 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // 0. Mobile Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navUl.classList.toggle('nav-active');
+        });
+    }
+
+    // Close menu when a link is clicked
+    const navLinksList = document.querySelectorAll('nav ul li a');
+    navLinksList.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navUl.classList.contains('nav-active')) {
+                navUl.classList.remove('nav-active');
+            }
+        });
+    });
+
     // 1. Sticky Navbar
     const nav = document.querySelector('nav');
     const headerHeight = document.querySelector('header').offsetHeight;
